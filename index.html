@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Angelina ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        color: white;
+    }
+
+    /* Animated gradient background */
+    body::before {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, #ff6ec4, #7873f5, #42e695, #f9ca24);
+        background-size: 400% 400%;
+        animation: gradientMove 10s ease infinite;
+        z-index: -1;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .card {
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 340px;
+        backdrop-filter: blur(10px);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .msg-btn { background: #ff6ec4; color: white; }
+    .bday-btn { background: #42e695; color: black; }
+    .app-btn { background: #f9ca24; color: black; }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 15px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    a {
+        color: #ffd;
+        display: block;
+        margin-top: 15px;
+        text-decoration: underline;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>For Angelina 💖</h1>
+
+    <button class="msg-btn" onclick="showMessage()">Open Message</button>
+    <button class="bday-btn" onclick="downloadReminder()">Birthday Reminder 🎂</button>
+    <button class="app-btn" onclick="showAppreciation()">Appreciation 💕</button>
+
+    <div id="message" class="hidden">
+        Hie its simba (bahbah) i missed u i wanted to call u like ipromised izolo but i guesss u were busy so i just coded a lil someyhing for u saying i love u and i miss u and i hope u recovering well bby girl u know i love u hope u happy and stuff i guess u miss me i miss u too but too bad i didnt even hear ur voice today <br><br>
+        ur birthday is now nearer than ever i guess and i hope i can make it special for u yaz ❤️
+    </div>
+
+    <div id="appreciation" class="hidden">
+        okay listen… don’t let this get to your head too much 😌 but honestly… you’re the best girlfriend i could ever wish for. yeah yeah i know you’re not perfect… sometimes you probably overthink, sometimes you act a little funny… but that’s YOU and i wouldn’t change that for anything.<br><br>
+
+        what matters is you try… and that right there? that’s rare. like actually rare. you care, you show up, you love in your own way and it’s more than enough for me.<br><br>
+
+        and lowkey… i think you’re a little too special for me sometimes 🤭 but don’t worry i’m not letting you go anywhere. you’re stuck with me now.<br><br>
+
+        just know i see you, i appreciate you, and yeah… i love you more than i probably say (even if you like acting like you don’t believe it sometimes 😏)
+    </div>
+
+    <a href="https://example.com" target="_blank">Click this link 💕</a>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("appreciation").style.display = "none";
+}
+
+function showAppreciation() {
+    document.getElementById("appreciation").style.display = "block";
+    document.getElementById("message").style.display = "none";
+}
+
+/* Calendar reminder for 12 May at 18:00 */
+function downloadReminder() {
+    const event = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:Angelina's Birthday 🎂
+DTSTART:20260512T160000Z
+DTEND:20260512T170000Z
+DESCRIPTION:Reminder: Angelina's Birthday 💖
+END:VEVENT
+END:VCALENDAR`;
+
+    const blob = new Blob([event], { type: "text/calendar" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "angelina_birthday.ics";
+    link.click();
+}
+</script>
+
+</body>
+</html>
